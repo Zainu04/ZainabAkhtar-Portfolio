@@ -12,8 +12,8 @@ const experience = [
   },
   {
     year: '2026', number: '02', date: 'AUG 2026 — DEC 2026',
-    role: 'AI/ML Industry Project', org: 'Break Through Tech AI Studio × State Street',
-    eyebrow: 'INDUSTRY PARTNER · GLOBAL FINANCIAL SERVICES',
+    role: 'AI/ML Industry Project', org: 'Break Through Tech AI Studio × Global Financial Services Firm',
+    eyebrow: 'INDUSTRY COLLABORATION · GLOBAL FINANCIAL SERVICES',
     bullets: ['Developed a machine-learning recommendation engine using 38,504 U.S.-based Kickstarter campaign records.', 'Analyzed funding goals, campaign duration, reward levels, categories, and location through exploratory analysis and feature engineering.', 'Built and evaluated five classification models, achieving up to 81.6% accuracy and 0.898 ROC-AUC.', 'Assessed feature contributions and campaign updates, identifying an approximately 11.6-point accuracy improvement and translating findings into practical recommendations.'],
     tags: ['Python', 'Machine Learning', 'Feature Engineering', 'XGBoost']
   },
@@ -45,29 +45,58 @@ const experience = [
 
 const projects = [
   {
-    n: '01', name: 'JourneyOne', category: 'Systems', type: 'FULL-STACK · IAM',
-    desc: 'An onboarding and offboarding platform designed to streamline employee access workflows with role-based permissions and audit logging.',
-    stack: ['React', 'Express', 'PostgreSQL'],
-    link: 'https://github.com/Zainu04/IT_Onboarding_Offboarding'
+    n: '01', name: 'America Through Time', category: 'Web', type: 'WEB APPLICATION',
+    desc: 'An interactive history exploration app that helps users discover American places, landmarks, people, and everyday life through searchable encyclopedia content, era filters, and curated topics.',
+    stack: ['Python', 'Flask', 'Wikipedia API'],
+    link: 'https://github.com/Zainu04/america-through-time'
   },
   {
-    n: '02', name: 'Roamly', category: 'Web', type: 'WEB APPLICATION',
-    desc: 'A multi-page travel planning app with interactive posts, comments, voting, search, category filters, and trip inspiration.',
+    n: '02', name: 'Pursuit · Job Application Tracker', category: 'Systems', type: 'FULL-STACK · DATABASE',
+    desc: 'A centralized job-search management platform for organizing companies, job listings, applications, and professional contacts, with CRUD workflows, dashboard metrics, and skill matching.',
+    stack: ['Python', 'Flask', 'MySQL'],
+    link: 'https://github.com/Zainu04/job-application-tracker'
+  },
+  {
+    n: '03', name: 'JourneyOne · IAM Platform', category: 'Systems', type: 'FULL-STACK · IAM',
+    desc: 'An employee onboarding and offboarding platform for HR and IT teams, with role-based workspaces, access workflows, audit logs, notifications, reporting, and PostgreSQL persistence.',
+    stack: ['React', 'Express', 'PostgreSQL', 'JWT'],
+    link: 'https://github.com/Zainu04/IAM-Platform'
+  },
+  {
+    n: '04', name: 'Roamly', category: 'Web', type: 'WEB APPLICATION',
+    desc: 'A travel community platform where users share travel stories, discover destinations, upvote posts, comment, and explore content through category filters and sorting.',
     stack: ['React', 'JavaScript', 'CSS'],
     link: 'https://github.com/Zainu04/roamly'
   },
   {
-    n: '03', name: 'AWS Solutions Architect Labs', category: 'Cloud', type: 'CLOUD · SYSTEMS',
-    desc: 'Hands-on labs exploring core AWS services, cloud architecture concepts, and infrastructure workflows.',
-    stack: ['AWS', 'Cloud', 'Networking'],
-    link: 'https://github.com/Zainu04/AWS-solutions-architect-labs'
+    n: '05', name: 'Delightful Cupcakes Customizer', category: 'Web', type: 'FULL-STACK · INTERACTIVE',
+    desc: 'A cupcake customization experience with live previews and dynamic pricing, allowing users to save, edit, and manage creations with validation and database persistence.',
+    stack: ['React', 'PostgreSQL', 'Express'],
+    link: 'https://github.com/Zainu04/delightful-cupcakes-customizer'
   },
   {
-    n: '04', name: 'Kickstarter Success Prediction', category: 'AI',
-    type: 'MACHINE LEARNING',
-    desc: 'An applied machine-learning project exploring Kickstarter campaign outcomes through data analysis and classification models.',
-    stack: ['Python', 'Pandas', 'Classification'],
-    link: ''
+    n: '06', name: 'Travel Bucket List', category: 'Web', type: 'WEB APPLICATION',
+    desc: 'A destination discovery app featuring travel inspiration, estimated costs, ideal seasons, must-do activities, local food recommendations, and practical travel tips.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'PostgreSQL'],
+    link: 'https://github.com/Zainu04/travel-bucket-list'
+  },
+  {
+    n: '07', name: 'Networking Fundamentals Flashcards', category: 'Web', type: 'INTERACTIVE LEARNING TOOL',
+    desc: 'An interactive study app for networking concepts with answer checking, instant feedback, shuffled cards, streak tracking, and a mastered-card collection.',
+    stack: ['React', 'JavaScript', 'CSS'],
+    link: 'https://github.com/Zainu04/flashcards-app'
+  },
+  {
+    n: '08', name: "Peach's Racing Roster", category: 'Web', type: 'FULL-STACK · CRUD',
+    desc: 'A Mario Kart-inspired racer manager where users create, customize, view, edit, and delete racers, with themed visuals and persistent database storage.',
+    stack: ['React', 'Supabase', 'JavaScript'],
+    link: 'https://github.com/Zainu04/peach-racing-roster'
+  },
+  {
+    n: '09', name: 'RecipeScope · Data Dashboard', category: 'AI', type: 'DATA VISUALIZATION',
+    desc: 'A recipe explorer with searchable filters, shareable recipe detail pages, nutrition breakdowns, and interactive charts that reveal patterns across health scores, cook times, and ingredients.',
+    stack: ['React', 'Recharts', 'Spoonacular API'],
+    link: 'https://github.com/Zainu04/Recipe-s-Data-Dashboard'
   },
 ];
 
@@ -87,6 +116,7 @@ function App() {
   const [activeExperience, setActiveExperience] = useState(0);
   const [filter, setFilter] = useState('All');
   const timelineRef = useRef(null);
+  const timelineYearsRef = useRef(null);
 
   useEffect(() => {
     const sections = document.querySelectorAll('section[id]');
@@ -124,6 +154,10 @@ function App() {
       const total = Math.max(1, last.bottom - first.top);
       const progress = Math.max(0, Math.min(1, (marker - first.top) / total));
       timelineRef.current.style.setProperty('--timeline-progress', (progress * 100) + '%');
+      const activeRect = timelineItems[closest].getBoundingClientRect();
+      const activeCenter = activeRect.top + Math.min(activeRect.height * 0.35, 100);
+      const yearTop = Math.max(110, Math.min(window.innerHeight - 130, activeCenter));
+      timelineYearsRef.current?.style.setProperty('--year-offset', yearTop + 'px');
     };
     updateTimeline();
     window.addEventListener('scroll', updateTimeline, { passive: true });
@@ -183,7 +217,7 @@ function App() {
         <div className="experience-count"><strong>{String(activeExperience + 1).padStart(2, '0')}</strong><span> / 0{experience.length}<br/>SCROLL TO EXPLORE</span></div>
       </div>
       <div className="timeline-layout">
-        <aside className="timeline-years" aria-label="Current timeline year">
+        <aside className="timeline-years" ref={timelineYearsRef} aria-label="Current timeline year">
           <span className="timeline-year-display" key={experience[activeExperience]?.year}>{experience[activeExperience]?.year}</span>
         </aside>
         <div className="timeline" ref={timelineRef}>
