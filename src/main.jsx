@@ -103,11 +103,22 @@ const projects = [
 const filters = ['All', 'Web', 'AI', 'Systems'];
 
 const certifications = [
-  { name: 'CodePath Leadership Certificate', issuer: 'CodePath', category: 'LEADERSHIP' },
-  { name: 'CodePath Intro to Web Development', issuer: 'CodePath', category: 'WEB DEVELOPMENT' },
-  { name: 'Learning Linux Shell Scripting', issuer: 'LinkedIn Learning', category: 'SYSTEMS' },
-  { name: 'Microsoft Office Specialist: PowerPoint 2016', issuer: 'Microsoft', category: 'PRODUCTIVITY' },
-  { name: 'Adobe Photoshop CC 2015', issuer: 'Adobe', category: 'DESIGN' },
+  { name: 'CodePath Leadership Certificate', issuer: 'CodePath', date: 'DEC 2026', category: 'LEADERSHIP' },
+  { name: 'CodePath.org Advanced Web Development Certificate', issuer: 'CodePath', date: 'AUG 2026', credential: '68c371c6-a8e8-4e98-9886-d03cb48839a1', category: 'WEB DEVELOPMENT' },
+  { name: 'Machine Learning Foundations', issuer: 'Cornell Tech', date: 'JUL 2026', category: 'AI & MACHINE LEARNING' },
+  { name: 'Code Path Intermediate Web Development', issuer: 'CodePath', date: 'MAY 2026', credential: '372172', category: 'WEB DEVELOPMENT' },
+  { name: 'Social and Behavioral Responsible Conduct of Research Course', issuer: 'CITI Program', date: 'MAY 2026', credential: '77083186', category: 'RESEARCH' },
+  { name: 'Social/Behavioral Human Research Course', issuer: 'CITI Program', date: 'MAY 2026 · EXPIRES MAY 2029', credential: '77058207', category: 'RESEARCH' },
+  { name: 'Create High-Fidelity Designs and Prototypes in Figma', issuer: 'Google', date: 'AUG 2025', credential: '30I3E59FAOGT', category: 'UI DESIGN' },
+  { name: 'Foundations of User Experience (UX) Design', issuer: 'Google', date: 'JAN 2025', credential: '2ZG30OJXIV5Q', category: 'UX DESIGN' },
+  { name: 'Conduct UX Research and Test Early Concepts', issuer: 'Google', date: 'JUL 2025', credential: 'JCDP5YKVICAQ', category: 'UX RESEARCH' },
+  { name: 'Code Path Intro to Web Development', issuer: 'CodePath', date: 'DEC 2025', credential: '346984', category: 'WEB DEVELOPMENT' },
+  { name: 'Build Wireframes and Low-Fidelity Prototypes', issuer: 'Google', date: 'MAY 2025', credential: 'AXPF9169N2D1', category: 'UX DESIGN' },
+  { name: 'Start the UX Design Process: Empathize, Define, and Ideate', issuer: 'Google', date: 'APR 2025', credential: '1QQQCMBQ8QDQ', category: 'UX DESIGN' },
+  { name: 'Learning Linux Shell Scripting', issuer: 'LinkedIn', date: 'JUN 2025', category: 'SYSTEMS' },
+  { name: 'Microsoft Office Specialist: Microsoft PowerPoint 2016', issuer: 'Microsoft', date: 'DEC 2018', credential: 'EcUD-XMYL', category: 'PRODUCTIVITY' },
+  { name: 'Microsoft Office Specialist: Microsoft Word 2016 Expert', issuer: 'Microsoft', date: 'FEB 2019', credential: 'wCwsJ-4Scd', category: 'PRODUCTIVITY' },
+  { name: 'Adobe Photoshop CC 2015', issuer: 'Adobe', date: 'DEC 2019', credential: '36447677', category: 'DESIGN' },
 ];
 
 function App() {
