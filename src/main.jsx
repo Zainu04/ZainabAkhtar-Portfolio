@@ -7,37 +7,38 @@ const experience = [
   {
     year: '2026', number: '01', date: 'SEP 2026 — PRESENT',
     role: 'Tech Fellow · Web Development 101', org: 'CodePath',
-    detail: 'Guide students through foundational web development concepts, provide technical mentorship during hands-on coding exercises, and facilitate breakout sessions focused on debugging and collaborative problem-solving.',
+    bullets: ['Guide students through foundational web development concepts with hands-on coding exercises.', 'Facilitate breakout sessions, helping students debug code and reinforce programming fundamentals.', 'Collaborate with the instructional team to identify student needs and support an engaging learning environment.'],
     tags: ['HTML', 'CSS', 'JavaScript', 'Technical Mentorship']
   },
   {
-    year: '2026', number: '02', date: 'AUG 2026 — PRESENT',
-    role: 'AI/ML Fellow · Industry Project', org: 'State Street · Break Through Tech AI Studio',
-    detail: 'Developed a machine-learning recommendation engine using 38,504 U.S.-based Kickstarter campaign records. Explored campaign factors through data analysis and feature engineering, then built and compared Logistic Regression, Random Forest, KNN, XGBoost, and LightGBM models, reaching up to 81.6% accuracy and 0.898 ROC-AUC.',
+    year: '2026', number: '02', date: 'AUG 2026 — DEC 2026',
+    role: 'AI/ML Industry Project', org: 'Break Through Tech AI Studio × State Street',
+    eyebrow: 'INDUSTRY PARTNER · GLOBAL FINANCIAL SERVICES',
+    bullets: ['Developed a machine-learning recommendation engine using 38,504 U.S.-based Kickstarter campaign records.', 'Analyzed funding goals, campaign duration, reward levels, categories, and location through exploratory analysis and feature engineering.', 'Built and evaluated five classification models, achieving up to 81.6% accuracy and 0.898 ROC-AUC.', 'Assessed feature contributions and campaign updates, identifying an approximately 11.6-point accuracy improvement and translating findings into practical recommendations.'],
     tags: ['Python', 'Machine Learning', 'Feature Engineering', 'XGBoost']
   },
   {
     year: '2026', number: '03', date: 'JUN 2026 — SEP 2026',
     role: 'Undergraduate Research Assistant', org: 'FIU · Interactive Experience Design (IXD) Lab',
-    detail: 'Supported usability evaluation of an AI-powered Reflective Tutor. Designed study protocols, participant tasks, interview guides, and evaluation methods, then synthesized qualitative findings to identify usability issues and opportunities to improve the learning experience.',
+    bullets: ['Designed usability study protocols, participant tasks, interview guides, and evaluation methods for an AI-powered Reflective Tutor.', 'Synthesized qualitative findings to identify usability issues, learning barriers, and opportunities for improvement.', 'Collaborated with faculty researchers and interdisciplinary teammates to refine the experience around student needs.'],
     tags: ['UX Research', 'Usability Testing', 'Research Design']
   },
   {
     year: '2026', number: '04', date: 'MAY 2026 — PRESENT',
     role: 'Computer Science & IT Tutor (STARS)', org: 'Florida International University · College of Engineering & Computing',
-    detail: 'Provided academic tutoring and technical guidance to 35+ undergraduate students across seven Computer Science and IT courses. Helped students debug assignments, understand complex concepts, and strengthen independent problem-solving skills.',
+    bullets: ['Provide academic tutoring and technical guidance to 35+ undergraduates across seven Computer Science and IT courses.', 'Help students debug assignments and apply concepts across programming, networking, operating systems, and digital forensics.', 'Break down complex technical topics into clear explanations that strengthen independent problem-solving.'],
     tags: ['Java', 'Python', 'Technical Communication', 'Troubleshooting']
   },
   {
     year: '2026', number: '05', date: 'MAY 2026 — PRESENT',
     role: 'AI/ML Fellow', org: 'Break Through Tech · Cornell Tech',
-    detail: 'Selected for a competitive AI/ML fellowship led by Cornell Tech. Completed hands-on machine-learning labs covering the end-to-end model development lifecycle, predictive modeling, model evaluation, and responsible AI.',
+    bullets: ['Selected for a competitive AI/ML fellowship led by Cornell Tech.', 'Applied the end-to-end machine-learning lifecycle across six or more hands-on labs, building and evaluating predictive models.', 'Collaborated with peers, teaching assistants, and industry mentors on applied machine-learning work.'],
     tags: ['Python', 'Predictive Modeling', 'Machine Learning']
   },
   {
     year: '2025', number: '06', date: 'DEC 2025 — MAY 2026',
     role: 'Web Developer', org: 'Florida International University · Human-Computer Interaction Lab',
-    detail: 'Developed a responsive web platform for FIU’s Human-Computer Interaction initiative, organizing research resources into a centralized experience. Contributed information architecture, accessible interface patterns, and a maintainable frontend foundation.',
+    bullets: ['Developed a responsive website for FIU’s Human-Computer Interaction initiative, bringing research resources into one centralized experience.', 'Structured information architecture to improve navigation, content organization, and discoverability.', 'Built accessible, intuitive frontend interfaces and a maintainable foundation for future expansion.'],
     tags: ['React', 'HTML', 'CSS', 'JavaScript']
   },
 ];
@@ -186,8 +187,9 @@ function App() {
             <div className="timeline-entry">
               <div className="timeline-meta"><span>{item.number} / 0{experience.length}</span><time>{item.date}</time></div>
               <div className="timeline-org">{item.org}</div>
+              {item.eyebrow && <div className="timeline-eyebrow">{item.eyebrow}</div>}
               <h3>{item.role}</h3>
-              <p>{item.detail}</p>
+              <ul className="experience-bullets">{item.bullets.map((bullet,index)=><li key={index}>{bullet}</li>)}</ul>
               <div className="tags">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
             </div>
           </article>)}
