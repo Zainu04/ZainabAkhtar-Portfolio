@@ -158,3 +158,61 @@ nav a{font-size:12px;color:var(--muted);transition:color .2s}nav a:hover,nav a.a
 .timeline-year-display{display:block;color:var(--text);font:700 clamp(36px,4.2vw,52px)/1 'Manrope',sans-serif;letter-spacing:-.07em;opacity:1;animation:year-arrive .32s ease both}
 @keyframes year-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.timeline-years{min-height:48px}.timeline-year-display{font-size:34px}}
+
+
+/* Editorial contrast and clearer experience hierarchy */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=DM+Mono:wght@400;500&display=swap');
+.site{
+  --bg:#10050b;
+  --panel:#1d0c15;
+  --text:#fff7f5;
+  --muted:#d8c5cc;
+  --line:rgba(255,226,235,.19);
+  --accent:#edb6c9;
+  --soft:#9b6579;
+}
+.site.light{
+  --bg:#fff9f6;
+  --panel:#fff;
+  --text:#28131d;
+  --muted:#65515a;
+  --line:rgba(63,24,42,.18);
+  --accent:#87344f;
+  --soft:#e8cbd4;
+}
+.mark,.hero h1,.intro h2,.projects-head h2,.toolkit h2,.contact h2,
+.experience-heading h2,.timeline-entry h3,.project-card h3,
+.email-link,.timeline-year-display{
+  font-family:'Playfair Display',Georgia,serif;
+}
+.hero h1{font-weight:700;letter-spacing:-.065em}
+.hero h1 span{color:#f0cbd7}
+.light .hero h1 span{color:#87344f}
+.intro h2,.projects-head h2,.toolkit h2,.contact h2,.experience-heading h2{
+  font-weight:700;letter-spacing:-.045em;
+}
+.timeline-entry h3,.project-card h3{font-weight:700;letter-spacing:-.035em}
+.timeline-year-display{font-weight:700;color:var(--accent)}
+.timeline-item{opacity:.72}
+.timeline-item.is-active{opacity:1}
+.timeline-org{font-size:13px;font-weight:600;letter-spacing:.055em}
+.timeline-eyebrow{
+  color:var(--muted);font:500 10px 'DM Mono',monospace;
+  letter-spacing:.12em;text-transform:uppercase;margin:-2px 0 12px;
+}
+.experience-bullets{
+  margin:18px 0 24px;padding-left:20px;max-width:690px;
+  color:var(--muted);font:400 16px/1.8 'DM Sans',sans-serif;
+}
+.experience-bullets li{padding-left:7px;margin:0 0 9px}
+.experience-bullets li::marker{color:var(--accent)}
+.timeline-meta{color:#e3d3d9}
+.light .timeline-meta{color:#65515a}
+.tags span{color:var(--text);border-color:rgba(237,182,201,.28)}
+.light .tags span{color:#513441;border-color:rgba(135,52,79,.24)}
+.project-card{background:linear-gradient(145deg,rgba(255,255,255,.055),transparent 68%),var(--panel)}
+.ambient{background:radial-gradient(ellipse at center,rgba(139,38,76,.55) 0%,rgba(88,22,48,.24) 38%,rgba(16,5,11,0) 73%)}
+.light .ambient{background:radial-gradient(ellipse at center,rgba(205,135,158,.25),rgba(255,249,246,0) 70%)}
+@media(max-width:600px){
+  .experience-bullets{font-size:14px;line-height:1.75}
+}
