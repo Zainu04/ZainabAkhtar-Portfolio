@@ -5,22 +5,40 @@ import './styles.css';
 
 const experience = [
   {
-    year: '2026', number: '01', date: 'MAY 2026 — PRESENT',
-    role: 'Computer Science & IT Tutor', org: 'FIU STARS',
-    detail: 'Support undergraduate students across seven computing courses through technical guidance, debugging, and hands-on troubleshooting.',
-    tags: ['Java', 'Python', 'Linux', 'Networking']
+    year: '2026', number: '01', date: 'SEP 2026 — PRESENT',
+    role: 'Tech Fellow · Web Development 101', org: 'CodePath',
+    detail: 'Guide students through foundational web development concepts, provide technical mentorship during hands-on coding exercises, and facilitate breakout sessions focused on debugging and collaborative problem-solving.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Technical Mentorship']
   },
   {
-    year: '2026', number: '02', date: 'MAY 2026 — PRESENT',
+    year: '2026', number: '02', date: 'AUG 2026 — DEC 2026',
+    role: 'AI/ML Fellow · Industry Project', org: 'State Street · Break Through Tech AI Studio',
+    detail: 'Developed a machine-learning recommendation engine using 38,504 U.S.-based Kickstarter campaign records. Explored campaign factors through data analysis and feature engineering, then built and compared Logistic Regression, Random Forest, KNN, XGBoost, and LightGBM models, reaching up to 81.6% accuracy and 0.898 ROC-AUC.',
+    tags: ['Python', 'Machine Learning', 'Feature Engineering', 'XGBoost']
+  },
+  {
+    year: '2026', number: '03', date: 'JUN 2026 — SEP 2026',
+    role: 'Undergraduate Research Assistant', org: 'FIU · Interactive Experience Design (IXD) Lab',
+    detail: 'Supported usability evaluation of an AI-powered Reflective Tutor. Designed study protocols, participant tasks, interview guides, and evaluation methods, then synthesized qualitative findings to identify usability issues and opportunities to improve the learning experience.',
+    tags: ['UX Research', 'Usability Testing', 'Research Design']
+  },
+  {
+    year: '2026', number: '04', date: 'MAY 2026 — DEC 2026',
+    role: 'Computer Science & IT Tutor (STARS)', org: 'Florida International University · College of Engineering & Computing',
+    detail: 'Provided academic tutoring and technical guidance to 35+ undergraduate students across seven Computer Science and IT courses. Helped students debug assignments, understand complex concepts, and strengthen independent problem-solving skills.',
+    tags: ['Java', 'Python', 'Technical Communication', 'Troubleshooting']
+  },
+  {
+    year: '2026', number: '05', date: 'MAY 2026 — PRESENT',
     role: 'AI/ML Fellow', org: 'Break Through Tech · Cornell Tech',
-    detail: 'Collaborate on an applied machine-learning project analyzing Kickstarter campaign data and evaluating classification models.',
-    tags: ['Python', 'Machine Learning', 'Data Analysis']
+    detail: 'Selected for a competitive AI/ML fellowship led by Cornell Tech. Completed hands-on machine-learning labs covering the end-to-end model development lifecycle, predictive modeling, model evaluation, and responsible AI.',
+    tags: ['Python', 'Predictive Modeling', 'Machine Learning']
   },
   {
-    year: '2025', number: '03', date: 'DEC 2025 — JUN 2026',
-    role: 'Web Developer', org: 'FIU Human-Computer Interaction Lab',
-    detail: 'Contributed frontend development to the lab website, translating content and design needs into responsive web interfaces.',
-    tags: ['HTML', 'CSS', 'JavaScript']
+    year: '2025', number: '06', date: 'DEC 2025 — MAY 2026',
+    role: 'Web Developer', org: 'Florida International University · Human-Computer Interaction Lab',
+    detail: 'Developed a responsive web platform for FIU’s Human-Computer Interaction initiative, organizing research resources into a centralized experience. Contributed information architecture, accessible interface patterns, and a maintainable frontend foundation.',
+    tags: ['React', 'HTML', 'CSS', 'JavaScript']
   },
 ];
 
@@ -156,11 +174,6 @@ function App() {
         <div className="experience-count"><strong>{String(activeExperience + 1).padStart(2, '0')}</strong><span> / 0{experience.length}<br/>SCROLL TO EXPLORE</span></div>
       </div>
       <div className="timeline-layout">
-        <aside className="timeline-years" aria-label="Experience timeline navigation">
-          <button className={activeExperience < 2 ? 'year-link active' : 'year-link'} onClick={() => jumpToExperience(0)}>2026</button>
-          <button className={activeExperience === 2 ? 'year-link active' : 'year-link'} onClick={() => jumpToExperience(2)}>2025</button>
-          <span className="year-hint">SELECT A YEAR</span>
-        </aside>
         <div className="timeline" ref={timelineRef}>
           <div className="timeline-track"/>
           {experience.map((item,i)=><article
@@ -168,7 +181,7 @@ function App() {
             id={'experience-' + i} key={item.number}>
             <button className="timeline-marker" onClick={() => jumpToExperience(i)} aria-label={`Go to ${item.role}`}><i/></button>
             <div className="timeline-entry">
-              <div className="timeline-meta"><span>{item.number} / 0{experience.length}</span><time>{item.date}</time></div>
+              <div className="timeline-meta"><span className="timeline-year">{item.year}</span><span className="timeline-number">{item.number} / 0{experience.length}</span><time>{item.date}</time></div>
               <div className="timeline-org">{item.org}</div>
               <h3>{item.role}</h3>
               <p>{item.detail}</p>
@@ -223,7 +236,7 @@ function App() {
       <a className="email-link" href="mailto:zainabakhtar.tech@gmail.com">zainabakhtar.tech@gmail.com <ArrowUpRight size={19}/></a>
       <div className="footer-bottom">
         <span>© 2026 ZAINAB AKHTAR</span>
-        <div><a href="https://github.com/Zainu04" target="_blank" rel="noreferrer"><Github size={17}/> GITHUB</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LINKEDIN</a></div>
+        <div><a href="https://github.com/Zainu04" target="_blank" rel="noreferrer"><Github size={17}/> GITHUB</a><a href="https://www.linkedin.com/in/zainabakhtar-it/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LINKEDIN</a></div>
         <span>DESIGNED &amp; BUILT WITH CARE</span>
       </div>
     </footer>
