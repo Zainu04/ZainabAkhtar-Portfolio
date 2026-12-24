@@ -73,6 +73,14 @@ const projects = [
 
 const filters = ['All', 'Web', 'AI', 'Cloud', 'Systems'];
 
+const certifications = [
+  { name: 'CodePath Leadership Certificate', issuer: 'CodePath', category: 'LEADERSHIP' },
+  { name: 'CodePath Intro to Web Development', issuer: 'CodePath', category: 'WEB DEVELOPMENT' },
+  { name: 'Learning Linux Shell Scripting', issuer: 'LinkedIn Learning', category: 'SYSTEMS' },
+  { name: 'Microsoft Office Specialist: PowerPoint 2016', issuer: 'Microsoft', category: 'PRODUCTIVITY' },
+  { name: 'Adobe Photoshop CC 2015', issuer: 'Adobe', category: 'DESIGN' },
+];
+
 function App() {
   const [light, setLight] = useState(false);
   const [active, setActive] = useState('');
@@ -140,7 +148,7 @@ function App() {
     <div className="ambient" aria-hidden="true" />
     <header className="nav-wrap">
       <a className="mark" href="#home">ZA<span>.</span></a>
-      <nav>{[['about','About'],['experience','Experience'],['projects','Projects'],['contact','Contact']].map(([id,label]) =>
+      <nav>{[['about','About'],['experience','Experience'],['projects','Projects'],['certifications','Certifications'],['contact','Contact']].map(([id,label]) =>
         <a className={active===id?'active':''} href={`#${id}`} key={id}>{label}</a>
       )}</nav>
       <button className="theme" onClick={()=>setLight(!light)} aria-label="Toggle color theme">
@@ -222,8 +230,23 @@ function App() {
       {visibleProjects.length===0 && <p className="empty-projects">More projects in this category are on the way.</p>}
     </section>
 
+    <section className="section certifications" id="certifications">
+      <div className="section-label"><span>04</span> / CERTIFICATIONS</div>
+      <div className="certifications-head">
+        <h2>Credentials &amp;<br/><em>certifications.</em></h2>
+        <p>Learning across development, systems, leadership, and creative tools.</p>
+      </div>
+      <div className="certification-list">
+        {certifications.map((cert,index)=><article className="certification-item reveal" key={cert.name}>
+          <span className="certification-number">0{index+1}</span>
+          <div className="certification-main"><h3>{cert.name}</h3><p>{cert.issuer}</p></div>
+          <span className="certification-category">{cert.category}</span>
+        </article>)}
+      </div>
+    </section>
+
     <section className="section toolkit" id="toolkit">
-      <div className="section-label"><span>04</span> / TOOLKIT</div>
+      <div className="section-label"><span>05</span> / TOOLKIT</div>
       <div className="toolkit-grid">
         <h2>Technical<br/><em>foundations.</em></h2>
         <div className="tool-list">
@@ -236,7 +259,7 @@ function App() {
     </section>
 
     <footer className="section contact" id="contact">
-      <div className="section-label"><span>05</span> / CONTACT</div>
+      <div className="section-label"><span>06</span> / CONTACT</div>
       <h2>Have something<br/><em>in mind?</em></h2>
       <a className="email-link" href="mailto:zainabakhtar.tech@gmail.com">zainabakhtar.tech@gmail.com <ArrowUpRight size={19}/></a>
       <div className="footer-bottom">
