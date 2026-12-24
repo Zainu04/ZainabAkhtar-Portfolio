@@ -322,3 +322,45 @@ section[id],footer[id]{scroll-margin-top:112px}
   .certification-category{grid-column:2;text-align:left;margin-top:-3px}
   .certification-main h3{font-size:17px}
 }
+
+
+/* Compact floating navigation: centered around its contents, not viewport width. */
+.nav-wrap{
+  width:max-content;
+  max-width:calc(100% - 48px);
+  height:62px;
+  padding:0 18px;
+  gap:22px;
+}
+.nav-wrap nav{gap:22px}
+.nav-wrap nav a{font-size:11px;padding:9px 11px}
+.nav-wrap .mark{font-size:19px}
+.nav-wrap .theme{width:36px;height:36px}
+@media(max-width:850px){
+  .nav-wrap{width:max-content;max-width:calc(100% - 28px);padding:0 14px;gap:12px}
+  .nav-wrap nav{gap:8px}
+  .nav-wrap nav a{padding:8px 8px;font-size:10px}
+}
+@media(max-width:600px){
+  .nav-wrap{width:calc(100% - 22px);max-width:none;height:56px;top:10px;padding:0 10px;gap:6px}
+  .nav-wrap nav{gap:1px}
+  .nav-wrap nav a{font-size:8px;padding:7px 5px}
+}
+
+/* The year label tracks the active entry's vertical position, as the timeline scrolls. */
+.timeline-years{
+  position:sticky;
+  top:var(--year-offset,42vh);
+  align-self:start;
+  z-index:3;
+  transition:top .35s cubic-bezier(.2,.7,.2,1);
+}
+.timeline-year-display{
+  display:inline-block;
+  will-change:transform,opacity;
+  transition:opacity .28s ease,transform .38s cubic-bezier(.2,.7,.2,1);
+}
+.timeline-year-display.key-change{animation:year-arrive .38s ease both}
+@media(max-width:600px){
+  .timeline-years{position:relative;top:auto;transition:none}
+}
