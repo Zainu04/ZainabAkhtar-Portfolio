@@ -126,6 +126,7 @@ function App() {
   const [active, setActive] = useState('');
   const [activeExperience, setActiveExperience] = useState(0);
   const [filter, setFilter] = useState('All');
+  const [openCredential, setOpenCredential] = useState(null);
   const timelineRef = useRef(null);
   const timelineYearsRef = useRef(null);
 
@@ -285,10 +286,11 @@ function App() {
         <p>Learning across development, systems, leadership, and creative tools.</p>
       </div>
       <div className="certification-list">
-        {certifications.map((cert,index)=><article className="certification-item reveal" key={cert.name}>
-          <span className="certification-number">0{index+1}</span>
+        {certifications.map((cert,index)=><article className={"certification-item reveal "+(openCredential===cert.name?"credential-open":"")} key={cert.name}>
+          <div className="certification-card-top"><span className="certification-number">{String(index+1).padStart(2,'0')}</span><span className="certification-date">{cert.date}</span></div>
           <div className="certification-main"><h3>{cert.name}</h3><p>{cert.issuer}</p></div>
-          <span className="certification-category">{cert.category}</span>
+          <div className="certification-card-bottom"><span className="certification-category">{cert.category}</span><button className="credential-toggle" onClick={()=>setOpenCredential(openCredential===cert.name?null:cert.name)} aria-expanded={openCredential===cert.name}>{openCredential===cert.name?'Hide credential':'Show credential'} <ArrowUpRight size={14}/></button></div>
+          {openCredential===cert.name && <div className="credential-preview"><div className="credential-image-placeholder">Certificate image will appear here</div>{cert.credential && <span>Credential ID: {cert.credential}</span>}</div>}
         </article>)}
       </div>
     </section>
@@ -306,18 +308,17 @@ function App() {
 
     <section className="section toolkit" id="skills">
       <div className="section-label"><span>06</span> / TECHNICAL SKILLS</div>
-      <div className="toolkit-grid">
+      <div className="toolkit-grid skills-layout">
         <h2>Tools of the<br/><em>trade.</em></h2>
         <div className="skill-groups">
-          <div className="skill-group"><span>LANGUAGES</span><p>Java · Python · JavaScript · SQL · HTML · CSS</p></div>
-          <div className="skill-group"><span>FRAMEWORKS &amp; LIBRARIES</span><p>React · Node.js · Express · Tailwind CSS</p></div>
-          <div className="skill-group"><span>AI &amp; DATA</span><p>Machine Learning · NumPy · Pandas · Data Analysis · Predictive Modeling</p></div>
-          <div className="skill-group"><span>DATABASES</span><p>PostgreSQL · MySQL · Supabase · Relational Database Design</p></div>
-          <div className="skill-group"><span>SYSTEMS &amp; NETWORKING</span><p>Linux · Windows · macOS · TCP/IP · DNS · LAN/WAN · Troubleshooting</p></div>
-          <div className="skill-group"><span>DEVELOPER TOOLS</span><p>Git · GitHub · VS Code · CI/CD · Figma</p></div>
+          <div className="skill-group"><span>01 / LANGUAGES</span><div className="skill-list"><b>Java</b><b>Python</b><b>JavaScript</b><b>SQL</b><b>HTML</b><b>CSS</b></div></div>
+          <div className="skill-group"><span>02 / FRAMEWORKS &amp; LIBRARIES</span><div className="skill-list"><b>React</b><b>Node.js</b><b>Express</b><b>Tailwind CSS</b></div></div>
+          <div className="skill-group"><span>03 / AI &amp; DATA</span><div className="skill-list"><b>Machine Learning</b><b>NumPy</b><b>Pandas</b><b>Data Analysis</b><b>Predictive Modeling</b></div></div>
+          <div className="skill-group"><span>04 / DATABASES</span><div className="skill-list"><b>PostgreSQL</b><b>MySQL</b><b>Supabase</b><b>Relational Database Design</b></div></div>
+          <div className="skill-group"><span>05 / SYSTEMS &amp; NETWORKING</span><div className="skill-list"><b>Linux</b><b>Windows</b><b>macOS</b><b>TCP/IP</b><b>DNS</b><b>LAN/WAN</b><b>Troubleshooting</b></div></div>
+          <div className="skill-group"><span>06 / DEVELOPER TOOLS</span><div className="skill-list"><b>Git</b><b>GitHub</b><b>VS Code</b><b>CI/CD</b><b>Figma</b></div></div>
         </div>
-      </div>
-    </section>
+      </div>    </section>
 
     <footer className="section contact" id="contact">
       <div className="section-label"><span>07</span> / CONTACT</div>
