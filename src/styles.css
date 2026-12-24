@@ -364,3 +364,107 @@ section[id],footer[id]{scroll-margin-top:112px}
 @media(max-width:600px){
   .timeline-years{position:relative;top:auto;transition:none}
 }
+
+
+/* Keep the year anchored in the left column while the experience list scrolls. */
+.timeline-years{
+  position:sticky;
+  top:42vh;
+  align-self:start;
+  display:block;
+  padding-top:8px;
+  transition:none;
+}
+.timeline-year-display{position:relative;display:block;transform:none!important}
+@media(max-width:600px){
+  .timeline-years{position:relative;top:auto;display:block}
+}
+
+/* Compact glass filter control, matching the floating navigation. */
+.project-filters{
+  display:inline-flex;
+  flex-wrap:wrap;
+  gap:4px;
+  padding:5px;
+  border:1px solid rgba(255,235,242,.17);
+  border-radius:999px;
+  background:rgba(39,17,29,.42);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  backdrop-filter:blur(20px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.light .project-filters{
+  background:rgba(255,250,248,.68);
+  border-color:rgba(96,48,66,.16);
+}
+.filter-button{
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  padding:10px 17px;
+}
+.filter-button.selected{
+  background:rgba(237,182,201,.22);
+  color:var(--text);
+  box-shadow:inset 0 0 0 1px rgba(237,182,201,.22);
+}
+.light .filter-button.selected{
+  background:rgba(135,52,79,.12);
+  color:var(--text);
+  box-shadow:inset 0 0 0 1px rgba(135,52,79,.18);
+}
+.filter-button:hover{transform:none;background:rgba(255,235,242,.09)}
+.filter-button.selected:hover{background:rgba(237,182,201,.28)}
+
+/* Project action links sit at the bottom of each card. */
+.project-actions{display:flex;align-items:center;gap:10px;margin-top:24px}
+.project-action{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 13px;border:1px solid var(--line);border-radius:999px;
+  color:var(--text);text-decoration:none;
+  font:500 10px 'DM Mono',monospace;letter-spacing:.035em;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.project-action:hover{transform:translateY(-2px);border-color:var(--accent);background:rgba(255,235,242,.08)}
+.project-action-primary{background:var(--accent);border-color:var(--accent);color:#24101a}
+.project-action-primary:hover{background:#f2cad8;color:#24101a}
+
+/* Certifications as compact individual cards. */
+.certification-list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+  border:0;
+}
+.certification-item{
+  min-height:154px;display:flex;flex-direction:column;align-items:flex-start;
+  gap:15px;padding:23px 24px;border:1px solid var(--line);border-radius:8px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),transparent 70%),var(--panel);
+}
+.certification-item:hover{padding:23px 24px;transform:translateY(-4px);border-color:var(--accent)}
+.certification-number{font:11px 'DM Mono',monospace;color:var(--accent)}
+.certification-main h3{font-size:18px;line-height:1.35}
+.certification-category{margin-top:auto;text-align:left}
+.education-card{
+  max-width:850px;padding:34px;border:1px solid var(--line);border-radius:8px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),transparent 70%),var(--panel);
+}
+.education-top{display:flex;justify-content:space-between;gap:20px;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.08em}
+.education-card h2{font:700 clamp(28px,4vw,42px) 'Manrope',sans-serif;letter-spacing:-.045em;margin:42px 0 8px}
+.education-card h3{font:600 20px 'DM Sans',sans-serif;color:var(--accent);margin:0 0 12px}
+.education-card p{color:var(--muted);margin:0 0 24px}
+.education-tags{display:flex;gap:8px;flex-wrap:wrap}
+.education-tags span{font:10px 'DM Mono',monospace;border:1px solid var(--line);padding:7px 11px;color:var(--text)}
+.skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.skill-group{padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.skill-group>span{color:var(--accent);font:10px 'DM Mono',monospace;letter-spacing:.1em}
+.skill-group p{font:15px/1.8 'DM Sans',sans-serif;color:var(--muted);margin:11px 0 0}
+@media(max-width:600px){
+  .project-filters{gap:2px;padding:4px;max-width:100%}
+  .filter-button{padding:8px 10px;font-size:9px}
+  .project-actions{margin-top:20px}
+  .certification-list{grid-template-columns:1fr}
+  .certification-item{min-height:135px}
+  .education-card{padding:23px}
+  .education-top{font-size:8px}
+  .education-card h2{margin-top:32px}
+  .skill-groups{grid-template-columns:1fr}
+}
