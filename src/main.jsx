@@ -100,7 +100,7 @@ const projects = [
   },
 ];
 
-const filters = ['All', 'Web', 'AI', 'Cloud', 'Systems'];
+const filters = ['All', 'Web', 'AI', 'Systems'];
 
 const certifications = [
   { name: 'CodePath Leadership Certificate', issuer: 'CodePath', category: 'LEADERSHIP' },
@@ -154,10 +154,7 @@ function App() {
       const total = Math.max(1, last.bottom - first.top);
       const progress = Math.max(0, Math.min(1, (marker - first.top) / total));
       timelineRef.current.style.setProperty('--timeline-progress', (progress * 100) + '%');
-      const activeRect = timelineItems[closest].getBoundingClientRect();
-      const activeCenter = activeRect.top + Math.min(activeRect.height * 0.35, 100);
-      const yearTop = Math.max(110, Math.min(window.innerHeight - 130, activeCenter));
-      timelineYearsRef.current?.style.setProperty('--year-offset', yearTop + 'px');
+      // The year label remains fixed in its left column; only the displayed year changes.
     };
     updateTimeline();
     window.addEventListener('scroll', updateTimeline, { passive: true });
@@ -182,7 +179,7 @@ function App() {
     <div className="ambient" aria-hidden="true" />
     <header className="nav-wrap">
       <a className="mark" href="#home">ZA<span>.</span></a>
-      <nav>{[['about','About'],['experience','Experience'],['projects','Projects'],['certifications','Certifications'],['contact','Contact']].map(([id,label]) =>
+      <nav>{[['about','About'],['experience','Experience'],['projects','Projects'],['certifications','Certifications'],['education','Education'],['skills','Skills'],['contact','Contact']].map(([id,label]) =>
         <a className={active===id?'active':''} href={`#${id}`} key={id}>{label}</a>
       )}</nav>
       <button className="theme" onClick={()=>setLight(!light)} aria-label="Toggle color theme">
@@ -217,7 +214,7 @@ function App() {
         <div className="experience-count"><strong>{String(activeExperience + 1).padStart(2, '0')}</strong><span> / 0{experience.length}<br/>SCROLL TO EXPLORE</span></div>
       </div>
       <div className="timeline-layout">
-        <aside className="timeline-years" ref={timelineYearsRef} aria-label="Current timeline year">
+        <aside className="timeline-years" aria-label="Current timeline year">
           <span className="timeline-year-display" key={experience[activeExperience]?.year}>{experience[activeExperience]?.year}</span>
         </aside>
         <div className="timeline" ref={timelineRef}>
@@ -255,10 +252,16 @@ function App() {
       </div>
       <div className="project-grid" key={filter}>
         {visibleProjects.map(project=>{
-          const Card = <><div className="card-top"><span>{project.n} / {project.type}</span><ArrowUpRight size={20}/></div><h3>{project.name}</h3><p>{project.desc}</p><div className="tags">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div><div className="card-line"/></>;
-          return project.link
-            ? <a className="project-card reveal" href={project.link} target="_blank" rel="noreferrer" key={project.name}>{Card}</a>
-            : <article className="project-card project-card-static reveal" key={project.name}>{Card}<span className="case-note">PROJECT DETAILS COMING SOON</span></article>;
+          return <article className="project-card reveal" key={project.name}>
+            <div className="card-top"><span>{project.n} / {project.type}</span><ArrowUpRight size={20}/></div>
+            <h3>{project.name}</h3><p>{project.desc}</p>
+            <div className="tags">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div>
+            <div className="project-actions">
+              {project.link && <a className="project-action" href={project.link} target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ArrowUpRight size={14}/></a>}
+              {project.demo && <a className="project-action project-action-primary" href={project.demo} target="_blank" rel="noreferrer">Live Demo <ArrowUpRight size={14}/></a>}
+            </div>
+            <div className="card-line"/>
+          </article>;
         })}
       </div>
       {visibleProjects.length===0 && <p className="empty-projects">More projects in this category are on the way.</p>}
@@ -279,21 +282,34 @@ function App() {
       </div>
     </section>
 
-    <section className="section toolkit" id="toolkit">
-      <div className="section-label"><span>05</span> / TOOLKIT</div>
+    <section className="section education" id="education">
+      <div className="section-label"><span>05</span> / EDUCATION</div>
+      <div className="education-card reveal">
+        <div className="education-top"><span>2023 — MAY 2027</span><span>MIAMI, FLORIDA</span></div>
+        <h2>Florida International University</h2>
+        <h3>B.S. Information Technology</h3>
+        <p>FIU Honors College · Minor in Psychology</p>
+        <div className="education-tags"><span>GPA: 4.0</span><span>Dean’s List</span><span>Honors College</span></div>
+      </div>
+    </section>
+
+    <section className="section toolkit" id="skills">
+      <div className="section-label"><span>06</span> / TECHNICAL SKILLS</div>
       <div className="toolkit-grid">
-        <h2>Technical<br/><em>foundations.</em></h2>
-        <div className="tool-list">
-          <div><span>DEVELOPMENT</span><p>Java · Python · JavaScript · React · HTML · CSS</p></div>
-          <div><span>DATABASES</span><p>SQL · PostgreSQL · Database Design</p></div>
-          <div><span>SYSTEMS</span><p>Linux · Windows · macOS · Operating Systems</p></div>
-          <div><span>NETWORKING</span><p>TCP/IP · DNS · LAN/WAN · Troubleshooting</p></div>
+        <h2>Tools of the<br/><em>trade.</em></h2>
+        <div className="skill-groups">
+          <div className="skill-group"><span>LANGUAGES</span><p>Java · Python · JavaScript · SQL · HTML · CSS</p></div>
+          <div className="skill-group"><span>FRAMEWORKS &amp; LIBRARIES</span><p>React · Node.js · Express · Tailwind CSS</p></div>
+          <div className="skill-group"><span>AI &amp; DATA</span><p>Machine Learning · NumPy · Pandas · Data Analysis · Predictive Modeling</p></div>
+          <div className="skill-group"><span>DATABASES</span><p>PostgreSQL · MySQL · Supabase · Relational Database Design</p></div>
+          <div className="skill-group"><span>SYSTEMS &amp; NETWORKING</span><p>Linux · Windows · macOS · TCP/IP · DNS · LAN/WAN · Troubleshooting</p></div>
+          <div className="skill-group"><span>DEVELOPER TOOLS</span><p>Git · GitHub · VS Code · CI/CD · Figma</p></div>
         </div>
       </div>
     </section>
 
     <footer className="section contact" id="contact">
-      <div className="section-label"><span>06</span> / CONTACT</div>
+      <div className="section-label"><span>07</span> / CONTACT</div>
       <h2>Have something<br/><em>in mind?</em></h2>
       <a className="email-link" href="mailto:zainabakhtar.tech@gmail.com">zainabakhtar.tech@gmail.com <ArrowUpRight size={19}/></a>
       <div className="footer-bottom">
