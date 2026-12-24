@@ -468,3 +468,48 @@ section[id],footer[id]{scroll-margin-top:112px}
   .education-card h2{margin-top:32px}
   .skill-groups{grid-template-columns:1fr}
 }
+
+
+/* Fixed year rail: the year remains pinned while the experience entries pass by. */
+@media(min-width:601px){
+  .experience{overflow:visible!important}
+  .experience .timeline-layout{display:grid;grid-template-columns:minmax(150px,24%) minmax(0,1fr);align-items:stretch;overflow:visible}
+  .experience .timeline-years{position:sticky!important;top:42vh!important;align-self:start!important;height:max-content;min-height:90px;display:block;padding-top:8px;z-index:5}
+  .experience .timeline-year-display{position:relative;display:block;transform:none!important;font-size:clamp(42px,5vw,64px);line-height:1}
+  .experience .timeline{min-width:0}
+}
+
+/* Modern, lighter credential cards with a compact reveal area for certificate uploads. */
+.certification-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;border:0!important}
+.certification-item{min-height:0!important;display:flex!important;flex-direction:column;align-items:stretch!important;gap:12px!important;padding:19px 20px!important;border:1px solid rgba(237,182,201,.24)!important;border-radius:12px!important;background:linear-gradient(135deg,rgba(255,245,248,.095),rgba(255,255,255,.035))!important;box-shadow:0 8px 24px rgba(0,0,0,.08);transition:transform .25s,border-color .25s,background .25s!important}
+.light .certification-item{background:linear-gradient(135deg,#fff 0%,#fff4f6 100%)!important;border-color:rgba(135,52,79,.16)!important;box-shadow:0 8px 24px rgba(85,39,56,.055)}
+.certification-item:hover{padding:19px 20px!important;transform:translateY(-3px);border-color:rgba(237,182,201,.55)!important;background:linear-gradient(135deg,rgba(255,245,248,.14),rgba(255,255,255,.06))!important}
+.light .certification-item:hover{background:#fff!important}
+.certification-card-top,.certification-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.certification-date{font:9px 'DM Mono',monospace;letter-spacing:.08em;color:var(--muted)}
+.certification-main h3{font-size:16px!important;line-height:1.45;margin:0 0 4px!important}
+.certification-main p{font-size:12px!important;margin:0!important}
+.certification-category{font-size:9px!important;text-align:left!important;margin:0!important}
+.credential-toggle{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid rgba(237,182,201,.28);border-radius:999px;background:rgba(237,182,201,.09);color:var(--text);font:10px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.credential-toggle:hover{background:rgba(237,182,201,.2);border-color:var(--accent)}
+.credential-preview{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line);font:10px 'DM Mono',monospace;color:var(--muted)}
+.credential-image-placeholder{min-height:96px;display:grid;place-items:center;border:1px dashed rgba(237,182,201,.35);border-radius:8px;background:rgba(255,255,255,.035);color:var(--muted);font:11px 'DM Sans',sans-serif}
+
+/* Skills follow a single vertical editorial rhythm, category by category. */
+.skills-layout{grid-template-columns:minmax(190px,.75fr) minmax(0,1.25fr)!important;gap:64px!important;align-items:start}
+.skill-groups{display:flex!important;flex-direction:column;gap:0!important}
+.skill-group{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,1.3fr);gap:24px;padding:22px 0!important;margin:0!important;border-bottom:1px solid var(--line)}
+.skill-group:first-child{border-top:1px solid var(--line)}
+.skill-group>span{font:10px 'DM Mono',monospace;letter-spacing:.1em;color:var(--accent);padding-top:5px}
+.skill-list{display:flex;flex-wrap:wrap;gap:8px}
+.skill-list b{font:400 12px 'DM Sans',sans-serif;color:var(--text);padding:7px 11px;border:1px solid var(--line);border-radius:3px;background:rgba(255,255,255,.025)}
+@media(max-width:850px){.skills-layout{gap:34px!important}.skill-group{grid-template-columns:1fr;gap:12px}}
+@media(max-width:600px){
+ .experience .timeline-layout{grid-template-columns:1fr!important}
+ .experience .timeline-years{position:relative!important;top:auto!important;min-height:42px}
+ .certification-list{grid-template-columns:1fr!important}
+ .certification-item{padding:17px!important}
+ .certification-item:hover{padding:17px!important}
+ .skills-layout{grid-template-columns:1fr!important;gap:22px!important}
+ .skill-group{grid-template-columns:1fr;gap:10px;padding:18px 0!important}
+}
