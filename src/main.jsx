@@ -11,7 +11,7 @@ const experience = [
     tags: ['HTML', 'CSS', 'JavaScript', 'Technical Mentorship']
   },
   {
-    year: '2026', number: '02', date: 'AUG 2026 — DEC 2026',
+    year: '2026', number: '02', date: 'AUG 2026 — PRESENT',
     role: 'AI/ML Fellow · Industry Project', org: 'State Street · Break Through Tech AI Studio',
     detail: 'Developed a machine-learning recommendation engine using 38,504 U.S.-based Kickstarter campaign records. Explored campaign factors through data analysis and feature engineering, then built and compared Logistic Regression, Random Forest, KNN, XGBoost, and LightGBM models, reaching up to 81.6% accuracy and 0.898 ROC-AUC.',
     tags: ['Python', 'Machine Learning', 'Feature Engineering', 'XGBoost']
@@ -23,7 +23,7 @@ const experience = [
     tags: ['UX Research', 'Usability Testing', 'Research Design']
   },
   {
-    year: '2026', number: '04', date: 'MAY 2026 — DEC 2026',
+    year: '2026', number: '04', date: 'MAY 2026 — PRESENT',
     role: 'Computer Science & IT Tutor (STARS)', org: 'Florida International University · College of Engineering & Computing',
     detail: 'Provided academic tutoring and technical guidance to 35+ undergraduate students across seven Computer Science and IT courses. Helped students debug assignments, understand complex concepts, and strengthen independent problem-solving skills.',
     tags: ['Java', 'Python', 'Technical Communication', 'Troubleshooting']
@@ -174,6 +174,9 @@ function App() {
         <div className="experience-count"><strong>{String(activeExperience + 1).padStart(2, '0')}</strong><span> / 0{experience.length}<br/>SCROLL TO EXPLORE</span></div>
       </div>
       <div className="timeline-layout">
+        <aside className="timeline-years" aria-label="Current timeline year">
+          <span className="timeline-year-display" key={experience[activeExperience]?.year}>{experience[activeExperience]?.year}</span>
+        </aside>
         <div className="timeline" ref={timelineRef}>
           <div className="timeline-track"/>
           {experience.map((item,i)=><article
@@ -181,7 +184,7 @@ function App() {
             id={'experience-' + i} key={item.number}>
             <button className="timeline-marker" onClick={() => jumpToExperience(i)} aria-label={`Go to ${item.role}`}><i/></button>
             <div className="timeline-entry">
-              <div className="timeline-meta"><span className="timeline-year">{item.year}</span><span className="timeline-number">{item.number} / 0{experience.length}</span><time>{item.date}</time></div>
+              <div className="timeline-meta"><span>{item.number} / 0{experience.length}</span><time>{item.date}</time></div>
               <div className="timeline-org">{item.org}</div>
               <h3>{item.role}</h3>
               <p>{item.detail}</p>
